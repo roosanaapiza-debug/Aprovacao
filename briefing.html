@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Briefing · Logotipo / Identidade Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1033; --deep:#2D1B69; --violet:#6C3AE6; --lilac:#B794F4; --mist:#E9DEFF;
+  --paper:#FBFAFF; --line:#E4DCF7; --muted:#5E5480; --erro:#B3261E;
+  --f:"Sora","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{font-family:var(--f);background:var(--paper);color:var(--ink);line-height:1.55;font-size:16px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto}
+
+/* Topo */
+.top{background:var(--ink);color:var(--mist);padding:calc(env(safe-area-inset-top,0px) + 32px) 20px 40px}
+.sig{font-size:.82rem;color:var(--lilac)}
+.top h1{font-weight:800;font-size:clamp(2rem,7vw,2.9rem);line-height:1.05;color:#fff;margin:14px 0 12px;letter-spacing:-.02em;text-wrap:balance}
+.top p.intro{color:var(--mist);max-width:52ch}
+.top p.obs{margin-top:12px;font-size:.88rem;color:var(--lilac)}
+
+/* Progresso fixo */
+.prog{position:sticky;top:0;z-index:5;background:rgba(251,250,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 20px}
+.prog .wrap{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:6px;border-radius:6px;background:var(--mist);overflow:hidden}
+.fill{height:100%;width:0;background:var(--violet);transition:width .35s ease}
+.prog small{font-size:.82rem;color:var(--muted);white-space:nowrap}
+
+/* Perguntas */
+main{padding:24px 16px 60px}
+.q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:16px}
+.q.err{border-color:var(--erro)}
+.q label.t,.q legend.t{display:block;font-weight:600;font-size:1.02rem;line-height:1.4;margin-bottom:4px}
+.n{color:var(--violet);margin-right:4px}
+.req{color:var(--violet)}
+.hint{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+fieldset.q{min-inline-size:0}
+fieldset.q>legend{float:left;width:100%;padding:0;font-weight:600!important}
+fieldset.q>legend+*{clear:both}
+input[type=text],input[type=email],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:var(--paper)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--violet);outline:none;background:#fff}
+.msg{color:var(--erro);font-size:.86rem;margin-top:8px}
+
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.opt input{margin-top:4px;accent-color:var(--violet);width:18px;height:18px;flex:none}
+.opt b{font-weight:600}
+.opt span{color:var(--muted);font-size:.9rem}
+.opt:has(input:checked){border-color:var(--violet);background:var(--mist)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:9px 14px;border:1.5px solid var(--line);border-radius:99px;font-size:.92rem;cursor:pointer;user-select:none;min-height:40px}
+.chip input:checked+span{background:var(--violet);border-color:var(--violet);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--lilac);outline-offset:2px}
+.cnt{font-size:.85rem;color:var(--muted);margin-top:10px}
+.esc{font-size:.88rem;color:var(--deep);background:var(--mist);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+
+/* Envio */
+.send{margin-top:24px}
+.btn{display:block;width:100%;border-radius:14px;padding:15px 16px;font-weight:600;border:1.5px solid var(--violet);text-align:center;text-decoration:none}
+.btn.pri{background:var(--violet);color:#fff}
+.btn.pri:hover{background:var(--deep);border-color:var(--deep)}
+.btn.sec{background:#fff;color:var(--violet);margin-top:10px}
+.btn.sec:hover{background:var(--mist)}
+.nota{font-size:.85rem;color:var(--muted);margin-top:12px;text-align:center}
+.limpar{display:block;margin:18px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.85rem;padding:8px}
+
+/* Concluído */
+.ok{max-width:480px;margin:12vh auto;padding:24px 20px;text-align:center}
+.ok .selo{width:72px;height:72px;border-radius:50%;background:var(--mist);color:var(--violet);display:grid;place-items:center;margin:0 auto 18px;font-size:2rem;font-weight:800}
+.ok h2{font-size:1.7rem;line-height:1.15;margin-bottom:10px}
+.ok p{color:var(--muted);margin-bottom:22px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div id="form-view">
+  <header class="top"><div class="wrap">
+    <p class="sig" id="sig"></p>
+    <h1>Briefing de logotipo e identidade visual</h1>
+    <p class="intro">Este questionário guia todo o projeto: as suas respostas definem o direcionamento da marca e servem de acordo entre nós. Responda com calma e com o máximo de detalhes que puder.</p>
+    <p class="obs">Suas respostas ficam salvas neste aparelho enquanto você preenche. <span class="req">*</span> indica pergunta obrigatória.</p>
+  </div></header>
+
+  <div class="prog" aria-hidden="true"><div class="wrap"><div class="bar"><div class="fill" id="fill"></div></div><small id="ptxt"></small></div></div>
+
+  <main><form class="wrap" id="f" novalidate></form></main>
+</div>
+
+<div id="done-view" hidden>
+  <div class="ok">
+    <div class="selo" aria-hidden="true">✓</div>
+    <h2>Obrigada! Falta só enviar.</h2>
+    <p>O WhatsApp abriu com as suas respostas prontas. É só tocar em enviar. Se ele não abriu, use os botões abaixo.</p>
+    <a class="btn pri" id="wa2" href="#" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+    <button class="btn sec" id="copiar" type="button">Copiar respostas</button>
+    <button class="limpar" id="voltar" type="button">Voltar e editar as respostas</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+const cfg = window.CONFIG || {};
+document.getElementById("sig").textContent = cfg.assinatura || "";
+
+const PALAVRAS = ["Séria","Brincalhona","Nerd","Delicada","Aventureira","Calma","Acessível","Romântica","Grande","Sóbria","Futurista","Relaxada","Emocional","Confiável","Curiosa","Respeitadora","Artística","Esperta","Livre","Moderna","Rigorosa","Convencional","Atrevida","Pessimista","Industrial",
+"Extrovertida","Conservadora","Elegante","Sensível","Rebelde","Líder","Exclusiva","Técnica","Arrogante","Rústica","Antiga","Divertida","Tranquila","Diferente","Disciplinada","Arrojada","Sábia","Reservada","Atual","Acadêmica","Básica","Sonhadora","Radical","Previsível","Refinada","Nostálgica",
+"Alegre","Discreta","Madura","Tradicional","Criativa","Ousada","Complexa","Formal","Determinada","Irreverente","Intuitiva","Profissional","Modesta","Inocente","Sutil","Casual","Pequena","Simples","Cotidiana","Enigmática","Comum"];
+
+const Q = [
+  {id:"nome", t:"Seu nome", tipo:"text", req:true},
+  {id:"email", t:"Seu e-mail", tipo:"email", req:true},
+  {id:"q1", n:1, t:"Qual é o nome (exato) que você quer que apareça no seu logo? Qual a origem e/ou o significado desse nome?", h:"Conte também como surgiu a ideia do nome.", tipo:"area", req:true},
+  {id:"q2", n:2, t:"Você gostaria de incluir um tagline, frase ou slogan no seu logo?", h:"Se sim, escreva qual. Se houver duas ou mais versões, liste todas.", tipo:"area", req:true},
+  {id:"q3", n:3, t:"Qual o segmento da sua empresa/negócio, ou seja, em que ramo ela atua? Há quanto tempo ela existe?", tipo:"area", req:true},
+  {id:"q4", n:4, t:"Por que você acredita que as pessoas precisam da sua empresa?", tipo:"area", req:true},
+  {id:"q5", n:5, t:"Qual percepção você deseja passar aos clientes sobre a sua empresa?", h:"O que a marca precisa comunicar.", tipo:"area", req:true},
+  {id:"q6", n:6, t:"Descreva seus produtos ou serviços.", tipo:"area", req:true},
+  {id:"q7", n:7, t:"Qual o momento atual da empresa?", tipo:"radio", req:true, ops:[
+    ["Nascimento","Está em fase de abertura"],
+    ["Troca de nome","Já existia, mas estou alterando o nome e preciso de um novo símbolo"],
+    ["Redesign","Está se posicionando no mercado e precisa de uma nova roupagem"],
+    ["Fusão","Foi comprada por mim e está se tornando outra coisa"]]},
+  {id:"q8", n:8, t:"Quem são seus principais concorrentes na cidade?", h:"Cite pelo menos 3. Se tiver, coloque site ou Instagram de cada um e diga o que diferencia você deles.", tipo:"area"},
+  {id:"q9", n:9, t:"Qual o gênero que mais compra o seu produto/serviço: masculino ou feminino?", h:"Dê o máximo de detalhes possível.", tipo:"area", req:true},
+  {id:"q10", n:10, t:"Qual é o perfil do seu cliente/público? Descreva.", h:"Idade, estilo de vida, onde mora, o que valoriza…", tipo:"area"},
+  {id:"q11", n:11, t:"Você tem alguma preferência de cores para a marca?", tipo:"area", req:true},
+  {id:"q12", n:12, t:"Existe algum logo ou símbolo que chame sua atenção positivamente? Cite no máximo 5.", tipo:"area", req:true},
+  {id:"q13", n:13, t:"Há alguma coisa que você faça questão de incluir no seu logo?", tipo:"area", req:true},
+  {id:"q14", n:14, t:"Há alguma coisa que você NÃO queira no desenho do seu logo?", tipo:"area", req:true},
+  {id:"q15", n:15, t:"Se a sua empresa fosse uma pessoa, como ela seria?", h:"Escolha quantas opções achar necessário.", tipo:"chips", ops:PALAVRAS},
+  {id:"q16", n:16, t:"Das palavras que você escolheu, cite 3 ou 4 que considera as mais fortes.", tipo:"text", req:true},
+  {id:"q17", n:17, t:"Se a sua empresa fosse uma pessoa, cite 3 ou 4 palavras de como ela NÃO seria.", tipo:"text", req:true},
+  {id:"q18", n:18, t:"Se a sua empresa tem espaço físico, ele já foi pintado? Se sim, com qual cor?", tipo:"text"},
+  {id:"q19", n:19, t:"Você pretende contratar algum profissional para deixar suas mídias sociais mais atrativas?", tipo:"text"},
+  {id:"q20", n:20, t:"Fique à vontade para contar mais sobre a sua empresa ou deixar suas considerações finais.", tipo:"area"}
+];
+
+const f = document.getElementById("f");
+const KEY = "briefing-identidade";
+let dados = {};
+try{ dados = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+function salvar(){ try{ localStorage.setItem(KEY, JSON.stringify(dados)); }catch(e){} }
+
+// Monta as perguntas
+Q.forEach(q=>{
+  const box = document.createElement(q.tipo==="radio"||q.tipo==="chips" ? "fieldset" : "div");
+  box.className = "q"; box.id = "box-"+q.id;
+  const tit = document.createElement(box.tagName==="FIELDSET" ? "legend" : "label");
+  tit.className = "t";
+  if(tit.tagName==="LABEL") tit.htmlFor = "in-"+q.id;
+  if(q.n){ const s=document.createElement("span"); s.className="n"; s.textContent=q.n+"."; tit.appendChild(s); }
+  tit.appendChild(document.createTextNode(q.t+" "));
+  if(q.req){ const r=document.createElement("span"); r.className="req"; r.textContent="*"; r.setAttribute("aria-label","obrigatória"); tit.appendChild(r); }
+  box.appendChild(tit);
+  if(q.h){ const h=document.createElement("p"); h.className="hint"; h.textContent=q.h; box.appendChild(h); }
+  else tit.style.marginBottom="12px";
+
+  if(q.id==="q16"){ const e=document.createElement("p"); e.className="esc"; e.id="escolhidas"; e.hidden=true; box.appendChild(e); }
+
+  if(q.tipo==="text"||q.tipo==="email"){
+    const i=document.createElement("input"); i.type=q.tipo; i.id="in-"+q.id; i.name=q.id;
+    if(q.tipo==="email"){ i.autocomplete="email"; i.inputMode="email"; }
+    if(q.id==="nome") i.autocomplete="name";
+    i.value = dados[q.id]||""; box.appendChild(i);
+  } else if(q.tipo==="area"){
+    const t=document.createElement("textarea"); t.id="in-"+q.id; t.name=q.id; t.value=dados[q.id]||""; box.appendChild(t);
+  } else if(q.tipo==="radio"){
+    const o=document.createElement("div"); o.className="opts";
+    q.ops.forEach(([a,b])=>{
+      const l=document.createElement("label"); l.className="opt";
+      const i=document.createElement("input"); i.type="radio"; i.name=q.id; i.value=a; i.checked = dados[q.id]===a;
+      const d=document.createElement("div"); const bb=document.createElement("b"); bb.textContent=a; const sp=document.createElement("span"); sp.textContent=" — "+b;
+      d.append(bb,sp); l.append(i,d); o.appendChild(l);
+    });
+    box.appendChild(o);
+  } else if(q.tipo==="chips"){
+    const o=document.createElement("div"); o.className="chips";
+    const sel = dados[q.id]||[];
+    q.ops.forEach(w=>{
+      const l=document.createElement("label"); l.className="chip";
+      const i=document.createElement("input"); i.type="checkbox"; i.name=q.id; i.value=w; i.checked=sel.includes(w);
+      const sp=document.createElement("span"); sp.textContent=w; l.append(i,sp); o.appendChild(l);
+    });
+    const c=document.createElement("p"); c.className="cnt"; c.id="cnt-q15";
+    box.append(o,c);
+  }
+  const m=document.createElement("p"); m.className="msg"; m.hidden=true; m.id="msg-"+q.id; box.appendChild(m);
+  f.appendChild(box);
+});
+
+const send = document.createElement("div"); send.className="send";
+send.innerHTML = '<button class="btn pri" type="submit">Enviar respostas pelo WhatsApp</button><p class="nota">As respostas vão direto para o WhatsApp da Rô, já organizadas.</p><button class="limpar" type="button" id="limpar">Apagar tudo e começar de novo</button>';
+f.appendChild(send);
+
+function ler(q){
+  if(q.tipo==="radio"){ const c=f.querySelector('input[name="'+q.id+'"]:checked'); return c?c.value:""; }
+  if(q.tipo==="chips"){ return [...f.querySelectorAll('input[name="'+q.id+'"]:checked')].map(i=>i.value); }
+  return (f.elements[q.id].value||"").trim();
+}
+function vazio(v){ return Array.isArray(v) ? !v.length : !v; }
+
+function atualizar(){
+  Q.forEach(q=>{ dados[q.id]=ler(q); });
+  salvar();
+  const obr = Q.filter(q=>q.req), feitas = obr.filter(q=>!vazio(dados[q.id])).length;
+  document.getElementById("fill").style.width = (feitas/obr.length*100)+"%";
+  document.getElementById("ptxt").textContent = feitas+" de "+obr.length+" obrigatórias";
+  const sel = dados.q15||[];
+  document.getElementById("cnt-q15").textContent = sel.length ? sel.length+(sel.length>1?" escolhidas":" escolhida") : "Nenhuma escolhida ainda";
+  const e=document.getElementById("escolhidas");
+  e.hidden=!sel.length; e.textContent = "Você escolheu: "+sel.join(", ");
+}
+f.addEventListener("input", e=>{
+  atualizar();
+  const box = e.target.closest(".q");
+  if(box && box.classList.contains("err")){ box.classList.remove("err"); box.querySelector(".msg").hidden=true; }
+});
+atualizar();
+
+function texto(){
+  const L = ["*Briefing — Logotipo / Identidade Visual*",""];
+  Q.forEach(q=>{
+    let v = dados[q.id];
+    if(Array.isArray(v)) v = v.join(", ");
+    L.push("*"+(q.n?q.n+". ":"")+q.t+"*");
+    L.push(v ? v : "—");
+    L.push("");
+  });
+  return L.join("\n").trim();
+}
+function linkWa(){ return "https://wa.me/"+(cfg.whatsapp||"")+"?text="+encodeURIComponent(texto()); }
+
+f.addEventListener("submit", e=>{
+  e.preventDefault(); atualizar();
+  let primeiro = null;
+  Q.forEach(q=>{
+    const box=document.getElementById("box-"+q.id), m=document.getElementById("msg-"+q.id);
+    let erro="";
+    if(q.req && vazio(dados[q.id])) erro="Esta pergunta é obrigatória.";
+    else if(q.tipo==="email" && !/^\S+@\S+\.\S+$/.test(dados[q.id])) erro="Confira o e-mail.";
+    box.classList.toggle("err",!!erro); m.hidden=!erro; m.textContent=erro;
+    if(erro && !primeiro) primeiro=box;
+  });
+  if(primeiro){ primeiro.scrollIntoView({behavior:"smooth",block:"start"}); const i=primeiro.querySelector("input,textarea"); if(i) setTimeout(()=>i.focus({preventScroll:true}),400); return; }
+  const url = linkWa();
+  document.getElementById("wa2").href = url;
+  window.open(url,"_blank","noopener");
+  document.getElementById("form-view").hidden=true;
+  document.getElementById("done-view").hidden=false;
+  window.scrollTo(0,0);
+});
+
+document.getElementById("copiar").addEventListener("click", async e=>{
+  const b=e.currentTarget;
+  try{ await navigator.clipboard.writeText(texto()); b.textContent="Copiado! Agora é só colar no WhatsApp"; }
+  catch(err){ b.textContent="Não deu para copiar automaticamente"; }
+});
+document.getElementById("voltar").addEventListener("click", ()=>{
+  document.getElementById("done-view").hidden=true;
+  document.getElementById("form-view").hidden=false;
+});
+let confirma=false;
+document.getElementById("limpar").addEventListener("click", e=>{
+  if(!confirma){ confirma=true; e.currentTarget.textContent="Toque de novo para confirmar"; return; }
+  try{ localStorage.removeItem(KEY); }catch(err){}
+  location.reload();
+});
+}
+</script>
+</body>
+</html>
